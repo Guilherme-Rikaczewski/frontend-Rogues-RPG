@@ -1,0 +1,14 @@
+services:
+  rogues-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rogues-frontend
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://127.0.0.1:8000}
+    volumes:
+      - .:/app
+      - /app/node_modules
